@@ -25,8 +25,8 @@ export async function renderPage(
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.floor(viewport.width * pixelRatio);
   canvas.height = Math.floor(viewport.height * pixelRatio);
-  canvas.style.width = \`${Math.floor(viewport.width)}px\`;
-  canvas.style.height = \`${Math.floor(viewport.height)}px\`;
+  canvas.style.width = `${Math.floor(viewport.width)}px`;
+  canvas.style.height = `${Math.floor(viewport.height)}px`;
 
   return page.render({
     canvasContext: context,
@@ -42,7 +42,7 @@ export async function getPageText(doc: PdfDocument, pageNumber: number): Promise
 }
 
 export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return \`${bytes} B\`;
-  if (bytes < 1024 * 1024) return \`${(bytes / 1024).toFixed(0)} KB\`;
-  return \`${(bytes / (1024 * 1024)).toFixed(1)} MB\`;
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
