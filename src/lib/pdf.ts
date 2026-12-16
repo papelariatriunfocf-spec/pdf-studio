@@ -38,7 +38,7 @@ export async function renderPage(
 export async function getPageText(doc: PdfDocument, pageNumber: number): Promise<string> {
   const page = await doc.getPage(pageNumber);
   const content = await page.getTextContent();
-  return content.items.map((item) => ('str' in item ? item.str : '')).join(' ').replace(/\\s+/g, ' ').trim();
+  return content.items.map((item) => ('str' in item ? item.str : '')).join(' ').replace(/\s+/g, ' ').trim();
 }
 
 export function formatBytes(bytes: number): string {
