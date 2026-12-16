@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BookOpen, ChevronLeft, ChevronRight, Clock3, CloudOff,
+  ChevronLeft, ChevronRight, Clock3, CloudOff,
   Download, FilePlus2, FileText, FolderOpen, Heart, Home, Printer,
   Maximize2, Minus, MoreHorizontal, PanelLeftClose, PanelLeftOpen,
   Plus, Search, ShieldCheck, Moon, Sun, Star, RotateCw,
@@ -155,6 +155,20 @@ function App() {
     } finally { setLoading(false); }
   }, [openStored, refreshLibrary]);
 
+  const printActive = useCallback(async () => {
+    if (!pdf || !active || printing) return;
+    setPrinting(true);
+    setStatus('Preparando impressão…');
+    try {
+      await printPdfDocument(pdf, active.name, setStatus);
+    } catch (error) {
+      console.error(error);
+      setStatus(error instanceof Error ? error.message : 'Não foi possível preparar a impressão.');
+    } finally {
+      setPrinting(false);
+    }
+  }, [active, pdf, printing]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -220,20 +234,6 @@ function App() {
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = active.name; anchor.click();
     URL.revokeObjectURL(url);
   };
-
-  const printActive = useCallback(async () => {
-    if (!pdf || !active || printing) return;
-    setPrinting(true);
-    setStatus('Preparando impressão…');
-    try {
-      await printPdfDocument(pdf, active.name, setStatus);
-    } catch (error) {
-      console.error(error);
-      setStatus(error instanceof Error ? error.message : 'Não foi possível preparar a impressão.');
-    } finally {
-      setPrinting(false);
-    }
-  }, [active, pdf, printing]);
 
   const nav = (next: Section) => { setSection(next); setActive(null); setPdf(null); setHits([]); setQuery(''); };
 

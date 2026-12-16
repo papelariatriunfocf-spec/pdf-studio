@@ -11,13 +11,14 @@ export async function printPdfDocument(
     throw new Error('O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.');
   }
 
-  const safeTitle = title.replace(/[&<>"']/g, (character) => ({
+  const escapeMap: Record<string, string> = {
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
     "'": '&#39;',
-  })[character] ?? character);
+  };
+  const safeTitle = title.replace(/[&<>"']/g, (character) => escapeMap[character] ?? character);
 
   const printDoc = printWindow.document;
   printDoc.open();
@@ -92,7 +93,6 @@ export async function printPdfDocument(
       // Release the large rendering surface before moving to the next page.
       canvas.width = 0;
       canvas.height = 0;
-      page.cleanup();
     }
 
     if (status) status.remove();
