@@ -8,3 +8,75 @@
 .print-button{height:34px;padding:0 12px;border:0;border-radius:7px;background:var(--blue);color:#fff;font-weight:700;box-shadow:0 3px 9px #2859cf30}.print-button:hover{background:#2859cf;color:#fff}.print-button:disabled{opacity:.7;cursor:progress}
 .reader-dark .print-button{background:#3d6fe5;color:#fff}.reader-dark .print-button:hover{background:#5480ee}
 @media(max-width:680px){.brand-mark{width:44px;height:40px;flex-basis:44px}.brand-mark img{width:42px;height:29px}.print-button{width:36px;min-width:36px;padding:0;justify-content:center}}
+
+
+/* Janela de impressão integrada ao PDF Studio, sem abrir outra aba. */
+.print-dialog-backdrop{position:fixed;inset:0;z-index:60;background:rgba(8,16,29,.62);display:flex;align-items:center;justify-content:center;padding:24px}
+.print-dialog{width:min(1160px,calc(100vw - 32px));max-height:min(92vh,940px);overflow:auto;background:#f7f7f7;color:#202020;border:1px solid #c9cdd3;border-radius:8px;box-shadow:0 24px 80px #0007;font-family:Arial,sans-serif;font-size:13px}
+.print-dialog-header{height:48px;display:flex;align-items:center;gap:18px;padding:0 18px;background:#fff;border-bottom:1px solid #d4d7dc;position:sticky;top:0;z-index:2}
+.print-dialog-header h2{margin:0;font:500 20px Arial,sans-serif;color:#222;white-space:nowrap}
+.print-file-name{font-size:12px;color:#6d737b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.print-close{border:0;background:transparent;width:30px;height:30px;display:grid;place-items:center;color:#555;border-radius:4px}
+.print-close:hover{background:#eceff3}
+.print-printer-row{display:grid;grid-template-columns:92px minmax(220px,1fr) auto auto 24px;gap:8px;align-items:center;padding:13px 16px 5px}
+.print-printer-label{font-weight:600;color:#42464c}
+.print-printer-select{height:36px;border:1px solid #9ca5b1;background:#fff;display:flex;align-items:center;gap:9px;padding:0 10px;min-width:0;color:#28384c}
+.print-printer-select span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.print-select-chevron{color:#647182}
+.print-secondary-button{height:34px;padding:0 13px;border:1px solid #b9c0c9;border-radius:3px;background:linear-gradient(#fff,#f0f1f2);color:#39414c;font-size:12px}
+.print-secondary-button:disabled{color:#9299a2;opacity:.85}
+.print-help{color:#84909c;display:grid;place-items:center}
+.print-printer-note{margin:0 16px 10px 108px;font-size:11px;color:#727a84}
+.print-dialog-body{display:grid;grid-template-columns:minmax(520px,1.45fr) minmax(260px,.85fr);gap:14px;padding:0 14px 14px}
+.print-settings-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+.print-panel{border:1px solid #d7dbe0;background:#fff;padding:12px 13px;border-radius:3px}
+.print-panel-title{font-weight:700;font-size:12px;color:#343a42;margin-bottom:12px}
+.print-page-choice-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.print-page-choice-row label,.print-layout-options label,.print-extra-options label,.print-check{display:inline-flex;align-items:center;gap:6px;color:#333}
+.print-dialog input[type=radio],.print-dialog input[type=checkbox]{accent-color:#3c6fc9;width:14px;height:14px;margin:0}
+.print-range-input{width:150px;max-width:100%;height:29px;border:1px solid #aeb5bf;border-radius:2px;padding:0 7px;background:#fff;color:#333}
+.print-range-input:disabled{background:#f1f2f3;color:#a3a8ae}
+.print-more-toggle{margin-top:12px;border:0;background:transparent;padding:0;color:#3d536e;font-size:12px}
+.print-extra-options{border-top:1px solid #ebedf0;margin-top:11px;padding-top:10px}
+.print-extra-options p{font-size:11px;color:#75808d;margin:7px 0 0 21px}
+.print-copies-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.print-copies-row>label:first-child{font-weight:600}
+.print-copies-row>input{width:62px;height:28px;border:1px solid #aeb5bf;padding:0 7px}
+.print-check{font-size:12px}
+.print-layout-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:13px}
+.print-layout-tabs button{height:34px;border:1px solid #c7ccd3;background:linear-gradient(#fff,#f1f2f4);color:#39414b;font-size:12px}
+.print-layout-tabs button.active{border-color:#597fbb;background:#eaf1fc;color:#264e8b;box-shadow:inset 0 0 0 1px #c3d5ef;font-weight:700}
+.print-layout-options{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:34px;font-size:12px}
+.print-layout-options select,.print-paper-grid select{height:30px;border:1px solid #b6bdc6;background:#fff;padding:0 8px;color:#303840;min-width:130px}
+.print-poster-options input{width:66px;height:29px;border:1px solid #b6bdc6;padding:0 6px}
+.print-poster-options span{color:#75808a}
+.print-booklet-note{display:block}
+.print-booklet-note p{margin:6px 0 10px;color:#78828d;font-size:11px;line-height:1.45}
+.print-paper-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.print-paper-grid label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;color:#59616a}
+.print-paper-grid select{width:100%;min-width:0}
+.print-paper-note{font-size:10px;color:#8b929a;margin:9px 0 0}
+.print-forms-row{display:flex;align-items:center;gap:10px;font-size:11px}
+.print-forms-value{border:1px solid #d3d7dc;background:#f8f9fa;padding:6px 10px;min-width:180px;color:#4e5864}
+.print-forms-info{color:#7b8792}
+.print-preview-column{border:1px solid #d7dbe0;background:#f0f1f2;padding:13px;display:flex;flex-direction:column;min-width:0}
+.print-preview-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#68727d;margin-bottom:12px}
+.print-preview-meta strong{font-weight:500;color:#4b5663}
+.print-preview-paper{margin:auto;width:min(100%,300px);aspect-ratio:210/297;background:#fff;border:1px solid #9da4ac;box-shadow:0 2px 7px #0002;display:flex;align-items:center;justify-content:center;padding:9px;overflow:hidden}
+.print-preview-paper.landscape{aspect-ratio:297/210;width:min(100%,350px)}
+.print-preview-paper canvas{max-width:100%;max-height:100%;width:auto!important;height:auto!important;object-fit:contain}
+.print-preview-nav{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:12px;color:#5f6872;font-size:11px}
+.print-preview-nav button{width:27px;height:25px;border:1px solid #c6cbd1;background:#fff;border-radius:2px;display:grid;place-items:center;color:#4f5c6a}
+.print-preview-nav button:disabled{opacity:.35}
+.print-preview-summary{text-align:center;font-size:11px;color:#69737e;margin-top:10px}
+.print-driver-note{display:flex;gap:7px;align-items:flex-start;font-size:10px;line-height:1.4;color:#737d87;background:#e7eaed;padding:9px;margin-top:14px}
+.print-driver-note svg{flex:0 0 auto}
+.print-validation-error{margin:0 14px 10px;padding:9px 11px;background:#fff0ef;border:1px solid #e5a19b;color:#a43b32;font-size:12px}
+.print-dialog-footer{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:9px;padding:12px 16px;background:#fff;border-top:1px solid #d6d9dd}
+.print-footer-hint{font-size:11px;color:#7a838d;flex:1}
+.print-cancel-button{min-width:94px}
+.print-confirm-button{height:36px;min-width:122px;border:1px solid #285bc2;border-radius:3px;background:#2867d8;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;font-weight:700;font-size:12px}
+.print-confirm-button:hover{background:#1e57c4}
+.print-confirm-button:disabled{opacity:.6}
+@media(max-width:900px){.print-dialog-backdrop{padding:10px}.print-dialog-body{grid-template-columns:minmax(0,1fr) 250px}.print-printer-row{grid-template-columns:80px minmax(180px,1fr) auto auto 20px}.print-printer-note{margin-left:94px}}
+@media(max-width:680px){.print-dialog{width:calc(100vw - 12px);max-height:96vh}.print-dialog-header{padding:0 11px}.print-dialog-body{grid-template-columns:1fr;padding:0 8px 8px}.print-preview-column{min-height:330px;order:-1}.print-preview-paper{width:190px}.print-printer-row{grid-template-columns:1fr 1fr;padding:9px 10px 4px}.print-printer-label{grid-column:1/-1}.print-printer-select{grid-column:1/-1}.print-printer-note{margin:0 10px 10px}.print-printer-row .print-help{display:none}.print-paper-grid{grid-template-columns:1fr 1fr}.print-copies-row{gap:10px}.print-footer-hint{display:none}.print-dialog-footer{justify-content:flex-end}.print-layout-tabs button{font-size:10px;padding:0 3px}}

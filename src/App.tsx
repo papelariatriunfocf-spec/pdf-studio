@@ -8,7 +8,8 @@ import {
 } from 'lucide-react';
 import { deletePdf, listPdfs, savePdf, updatePdf, type StoredPdf } from './lib/db';
 import { formatBytes, getPageText, loadPdf, renderPage, type PdfDocument } from './lib/pdf';
-import { printPdfDocument } from './lib/print';
+import { printPdfDocument, type PrintOptions } from './lib/print';
+import { PrintDialog } from './components/PrintDialog';
 
 type Section = 'home' | 'recent' | 'favorites';
 type SearchHit = { page: number; excerpt: string; count: number };
@@ -76,6 +77,7 @@ function App() {
   const [showThumbs, setShowThumbs] = useState(true);
   const [loading, setLoading] = useState(false);
   const [printing, setPrinting] = useState(false);
+  const [printDialogOpen, setPrintDialogOpen] = useState(false);
   const [status, setStatus] = useState('Seus arquivos ficam neste dispositivo');
   const [dragging, setDragging] = useState(false);
   const [dark, setDark] = useState(false);
@@ -155,15 +157,17 @@ function App() {
     } finally { setLoading(false); }
   }, [openStored, refreshLibrary]);
 
-  const printActive = useCallback(async () => {
+  const printActive = useCallback(async (options: PrintOptions) => {
     if (!pdf || !active || printing) return;
     setPrinting(true);
     setStatus('Preparando impressão…');
+    setPrintDialogOpen(false);
     try {
-      await printPdfDocument(pdf, active.name, setStatus);
+      await printPdfDocument(pdf, active.name, options, setStatus);
     } catch (error) {
       console.error(error);
       setStatus(error instanceof Error ? error.message : 'Não foi possível preparar a impressão.');
+      setPrintDialogOpen(true);
     } finally {
       setPrinting(false);
     }
@@ -174,7 +178,7 @@ function App() {
       const target = event.target as HTMLElement | null;
       const typing = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'p' && active && pdf) {
-        event.preventDefault(); void printActive();
+        event.preventDefault(); setPrintDialogOpen(true);
       } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'o') {
         event.preventDefault(); fileInputRef.current?.click();
       } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
@@ -185,7 +189,7 @@ function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [pageCount, printActive]);
+  }, [pageCount, active, pdf]);
 
   const runSearch = useCallback(async () => {
     if (!pdf || !query.trim()) { setHits([]); return; }
@@ -272,7 +276,7 @@ function App() {
         ) : (
           <section className="reader-view">
             <div className="reader-toolbar"><div className="reader-file"><button className="icon-button" title="Voltar à biblioteca" onClick={() => { setActive(null); setPdf(null); }}><ChevronLeft size={18}/></button><div className="file-badge"><FileText size={17}/></div><div className="reader-file-title"><strong title={active.name}>{active.name}</strong><small>{pageCount} páginas · {formatBytes(active.size)}</small></div><button className={`icon-button ${active.favorite ? 'is-favorite' : ''}`} title="Favoritar" onClick={() => void toggleFavorite(active)}><Star size={16} fill={active.favorite ? 'currentColor' : 'none'}/></button></div>
-              <div className="reader-tools"><button className="tool-button print-button" title="Imprimir documento (Ctrl+P)" onClick={() => void printActive()} disabled={printing}><Printer size={16}/><span>{printing ? 'Preparando…' : 'Imprimir'}</span></button><button className={`tool-button ${showSearch ? 'selected' : ''}`} onClick={() => { setShowSearch((v) => !v); setTimeout(() => searchInputRef.current?.focus(), 0); }}><Search size={16}/><span>Pesquisar</span></button><div className="tool-divider"/><button className="icon-button" title="Diminuir zoom" onClick={() => setScale((v) => Math.max(.4, +(v - .1).toFixed(2)))}><ZoomOut size={17}/></button><span className="zoom-value">{Math.round(scale * 100)}%</span><button className="icon-button" title="Aumentar zoom" onClick={() => setScale((v) => Math.min(2.5, +(v + .1).toFixed(2)))}><ZoomIn size={17}/></button><button className="icon-button" title="Girar página" onClick={() => setRotation((v) => (v + 90) % 360)}><RotateCw size={16}/></button><button className="icon-button" title="Tela cheia" onClick={() => void document.documentElement.requestFullscreen?.()}><Maximize2 size={16}/></button><button className="icon-button" title="Baixar original" onClick={downloadOriginal}><Download size={17}/></button></div>
+              <div className="reader-tools"><button className="tool-button print-button" title="Configurar impressão (Ctrl+P)" onClick={() => setPrintDialogOpen(true)} disabled={printing}><Printer size={16}/><span>Imprimir</span></button><button className={`tool-button ${showSearch ? 'selected' : ''}`} onClick={() => { setShowSearch((v) => !v); setTimeout(() => searchInputRef.current?.focus(), 0); }}><Search size={16}/><span>Pesquisar</span></button><div className="tool-divider"/><button className="icon-button" title="Diminuir zoom" onClick={() => setScale((v) => Math.max(.4, +(v - .1).toFixed(2)))}><ZoomOut size={17}/></button><span className="zoom-value">{Math.round(scale * 100)}%</span><button className="icon-button" title="Aumentar zoom" onClick={() => setScale((v) => Math.min(2.5, +(v + .1).toFixed(2)))}><ZoomIn size={17}/></button><button className="icon-button" title="Girar página" onClick={() => setRotation((v) => (v + 90) % 360)}><RotateCw size={16}/></button><button className="icon-button" title="Tela cheia" onClick={() => void document.documentElement.requestFullscreen?.()}><Maximize2 size={16}/></button><button className="icon-button" title="Baixar original" onClick={downloadOriginal}><Download size={17}/></button></div>
             </div>
             {showSearch && <div className="find-panel"><Search size={17}/><input ref={searchInputRef} placeholder="Pesquisar neste documento..." value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void runSearch(); }}/><button className="find-submit" onClick={() => void runSearch()} disabled={searching || !query.trim()}>{searching ? 'Pesquisando…' : 'Buscar'}</button><button className="icon-button" title="Fechar pesquisa" onClick={() => { setShowSearch(false); setHits([]); setQuery(''); }}><X size={16}/></button></div>}
             {hits.length > 0 && <div className="search-results">{hits.map((hit) => <button key={hit.page} onClick={() => setPage(hit.page)}><span>Página {hit.page}</span><small>{hit.count} ocorrência(s) · {hit.excerpt}</small></button>)}</div>}
@@ -283,6 +287,16 @@ function App() {
           </section>
         )}
       </main>
+      {active && pdf && <PrintDialog
+        open={printDialogOpen}
+        pdf={pdf}
+        filename={active.name}
+        pageCount={pageCount}
+        currentPage={page}
+        printing={printing}
+        onClose={() => setPrintDialogOpen(false)}
+        onPrint={(options) => void printActive(options)}
+      />}
       {loading && <div className="loading-indicator"><div className="spinner"/> Preparando documento…</div>}
     </div>
   );
