@@ -29,6 +29,7 @@ export async function renderPage(
   canvas.style.height = `${Math.floor(viewport.height)}px`;
 
   return page.render({
+    canvas,
     canvasContext: context,
     viewport,
     transform: pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0],
