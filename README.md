@@ -45,3 +45,17 @@ Os PDFs são processados localmente pelo navegador e não são enviados a uma AP
 4. Processar páginas sob demanda.
 5. Upload para nuvem sempre explícito e opcional.
 6. A leitura básica não pode depender de cadastro ou assinatura.
+
+
+## Documentação do projeto
+
+- [Especificação do produto](docs/PRODUCT_SPEC.md)
+- [Arquitetura técnica](docs/ARCHITECTURE.md)
+- [Critérios de qualidade e testes](docs/QUALITY_GATES.md)
+- [Reclamações transformadas em requisitos](docs/COMPLAINTS_TO_REQUIREMENTS.md)
+
+## Estado do protótipo
+
+A interface inicial já permite importar PDFs, armazená-los localmente no navegador, consultar a biblioteca, ler páginas, navegar por miniaturas, pesquisar texto, ajustar zoom, girar páginas, marcar favoritos e baixar o original.
+
+**Ainda em desenvolvimento:** anotações persistentes, OCR, edição de conteúdo, operações de páginas, assinaturas digitais, sincronização e funcionalidades de IA. O protótipo não deve ser usado como único local de armazenamento de documentos importantes: mantenha cópias de segurança dos arquivos originais.
