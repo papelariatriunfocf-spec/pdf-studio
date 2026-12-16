@@ -59,3 +59,6 @@ Os PDFs são processados localmente pelo navegador e não são enviados a uma AP
 A interface inicial já permite importar PDFs, armazená-los localmente no navegador, consultar a biblioteca, ler páginas, navegar por miniaturas, pesquisar texto, ajustar zoom, girar páginas, marcar favoritos e baixar o original.
 
 **Ainda em desenvolvimento:** anotações persistentes, OCR, edição de conteúdo, operações de páginas, assinaturas digitais, sincronização e funcionalidades de IA. O protótipo não deve ser usado como único local de armazenamento de documentos importantes: mantenha cópias de segurança dos arquivos originais.
+
+
+A impressão abre a janela nativa do navegador, permitindo selecionar uma impressora instalada, salvar como PDF, escolher páginas, papel e orientação. O documento é preparado localmente, página por página, sem envio para servidores.
